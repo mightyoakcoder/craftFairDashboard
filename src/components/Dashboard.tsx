@@ -20,23 +20,27 @@ type ColorOption = {
 type ChecklistItem = { id: string; text: string; done: boolean };
 
 const DESIGNS = [
-  { id: "axolotl",    name: "Axolotl",           beads: 114, cost: 1.21, fairPrice: 6, etsyPrice: 9, target: 20 },
-  { id: "lobster",    name: "Lobster",            beads: 96,  cost: 1.04, fairPrice: 6, etsyPrice: 8, target: 15 },
-  { id: "fish",       name: "Fish",               beads: 87,  cost: 0.96, fairPrice: 6, etsyPrice: 7, target: 20 },
-  { id: "platypus",   name: "Platypus",           beads: 85,  cost: 0.95, fairPrice: 6, etsyPrice: 8, target: 15 },
-  { id: "alligator",  name: "Alligator",          beads: 76,  cost: 0.87, fairPrice: 5, etsyPrice: 7, target: 20 },
-  { id: "santa",      name: "Santa",              beads: 70,  cost: 0.81, fairPrice: 4, etsyPrice: 7, target: 20 },
-  { id: "gecko",      name: "Gecko",              beads: 60,  cost: 0.72, fairPrice: 6, etsyPrice: 5,  target: 40 },
-  { id: "dragonfly",  name: "Dragonfly",          beads: 57,  cost: 0.70, fairPrice: 5, etsyPrice: 6,  target: 15 },
-  { id: "star_lg",    name: "Studley Star (lg)",  beads: 55,  cost: 0.68, fairPrice: 6, etsyPrice: 5,  target: 15, only: "dec" as Fair },
-  { id: "ladybug",    name: "Ladybug",            beads: 52,  cost: 0.65, fairPrice: 4, etsyPrice: 5,  target: 15 },
-  { id: "snowflake",  name: "Snowflake",          beads: 48,  cost: 0.62, fairPrice: 5, etsyPrice: 5,  target: 20 },
-  { id: "xmas_tree",  name: "Christmas Tree",     beads: 44,  cost: 0.58, fairPrice: 5, etsyPrice: 5,  target: 25 },
-  { id: "flower",     name: "Flower Chain",       beads: 42,  cost: 0.56, fairPrice: 4, etsyPrice: 5,  target: 15 },
-  { id: "crayon",     name: "Crayon",             beads: 33,  cost: 0.48, fairPrice: 4, etsyPrice: 5,  target: 30 },
-  { id: "ice_cream",  name: "Ice Cream Cone",     beads: 32,  cost: 0.48, fairPrice: 4, etsyPrice: 5,  target: 15 },
-  { id: "star_sm",    name: "Studley Star (sm)",  beads: 25,  cost: 0.41, fairPrice: 4, etsyPrice: 4,  target: 20, only: "dec" as Fair },
+  { id: "axolotl",    name: "Axolotl",           beads: 114, cost: 1.21, fairPrice: 6, etsyPrice: 9, target: 3 },
+  { id: "lobster",    name: "Lobster",            beads: 96,  cost: 1.04, fairPrice: 6, etsyPrice: 8, target: 11 },
+  { id: "fish",       name: "Fish",               beads: 87,  cost: 0.96, fairPrice: 6, etsyPrice: 7, target: 13 },
+  { id: "platypus",   name: "Platypus",           beads: 85,  cost: 0.95, fairPrice: 6, etsyPrice: 8, target: 4 },
+  { id: "alligator",  name: "Alligator",          beads: 76,  cost: 0.87, fairPrice: 5, etsyPrice: 7, target: 17 },
+  { id: "santa",      name: "Santa",              beads: 70,  cost: 0.81, fairPrice: 4, etsyPrice: 7, target: 3 },
+  { id: "gecko",      name: "Gecko",              beads: 60,  cost: 0.72, fairPrice: 6, etsyPrice: 5,  target: 51 },
+  { id: "dragonfly",  name: "Dragonfly",          beads: 57,  cost: 0.70, fairPrice: 5, etsyPrice: 6,  target: 16 },
+  { id: "star_lg",    name: "Studley Star (lg)",  beads: 55,  cost: 0.68, fairPrice: 6, etsyPrice: 5,  target: 5, only: "dec" as Fair },
+  { id: "ladybug",    name: "Ladybug",            beads: 52,  cost: 0.65, fairPrice: 4, etsyPrice: 5,  target: 1 },
+  { id: "snowflake",  name: "Snowflake",          beads: 48,  cost: 0.62, fairPrice: 5, etsyPrice: 5,  target: 17 },
+  { id: "xmas_tree",  name: "Christmas Tree",     beads: 44,  cost: 0.58, fairPrice: 5, etsyPrice: 5,  target: 26 },
+  { id: "flower",     name: "Flower Chain",       beads: 42,  cost: 0.56, fairPrice: 4, etsyPrice: 5,  target: 11 },
+  { id: "crayon",     name: "Crayon",             beads: 33,  cost: 0.48, fairPrice: 4, etsyPrice: 5,  target: 33 },
+  { id: "ice_cream",  name: "Ice Cream Cone",     beads: 32,  cost: 0.48, fairPrice: 4, etsyPrice: 5,  target: 11 },
+  { id: "star_sm",    name: "Studley Star (sm)",  beads: 25,  cost: 0.41, fairPrice: 4, etsyPrice: 4,  target: 5, only: "dec" as Fair },
 ];
+
+// Production closed Nov 22, 2026: every target above (and each colorway target)
+// is what had been made by then, counting stock plus sold. Anything made after is bonus.
+const PRODUCTION_GOAL = DESIGNS.reduce((s, d) => s + d.target, 0);
 
 const COLOR_HEX: Record<string, string> = {
   "Md Blue": "#2b6cb0",  "Lt Blue": "#63b3ed",   "Yellow": "#ecc94b",
@@ -50,42 +54,42 @@ const COLOR_HEX: Record<string, string> = {
 
 const DEFAULT_GECKO_COLORS: ColorOption[] = [
   // --- School spirit / team colors (high volume) ---
-  { id: "dkblue_yellow",  label: "Dk Blue / Yellow",  colors: ["Dk Blue","Yellow"],  count: 18, target: 8,  school: true, only: "dec" },
-  { id: "red_white",      label: "Red / White",        colors: ["Red","White"],       count: 1,  target: 15, hs: true },
-  { id: "black_gold",     label: "Black / Gold",       colors: ["Black","Gold"],      count: 1,  target: 4 },
-  { id: "black_silver",   label: "Black / Silver",     colors: ["Black","Silver"],    count: 0,  target: 4 },
-  { id: "red_black",      label: "Red / Black",        colors: ["Red","Black"],       count: 1,  target: 3 },
+  { id: "dkblue_yellow",  label: "Dk Blue / Yellow",  colors: ["Dk Blue","Yellow"],  count: 18, target: 18,  school: true, only: "dec" },
+  { id: "red_white",      label: "Red / White",        colors: ["Red","White"],       count: 1,  target: 1, hs: true },
+  { id: "black_gold",     label: "Black / Gold",       colors: ["Black","Gold"],      count: 1,  target: 1 },
+  { id: "black_silver",   label: "Black / Silver",     colors: ["Black","Silver"],    count: 0,  target: 0 },
+  { id: "red_black",      label: "Red / Black",        colors: ["Red","Black"],       count: 1,  target: 1 },
   // --- Red combos (holiday + all-around popular) ---
-  { id: "red_ltpink",     label: "Red / Lt Pink",      colors: ["Red","Lt Pink"],     count: 1,  target: 4 },  // pink = perennial bestseller
-  { id: "red_ltgreen",    label: "Red / Lt Green",     colors: ["Red","Lt Green"],    count: 1,  target: 4 },  // Christmas!
-  { id: "red_orange",     label: "Red / Orange",       colors: ["Red","Orange"],      count: 1,  target: 3 },
-  { id: "red_yellow",     label: "Red / Yellow",       colors: ["Red","Yellow"],      count: 1,  target: 3 },
-  { id: "red_dkblue",     label: "Red / Dk Blue",      colors: ["Red","Dk Blue"],     count: 1,  target: 3 },  // patriotic
-  { id: "red_dkgreen",    label: "Red / Dk Green",     colors: ["Red","Dk Green"],    count: 1,  target: 3 },  // Christmas
-  { id: "orange_red",     label: "Orange / Red",       colors: ["Orange","Red"],      count: 1,  target: 2 },
-  { id: "red_dkpurple",   label: "Red / Dk Purple",    colors: ["Red","Dk Purple"],   count: 1,  target: 2 },
-  { id: "red_ltblue",     label: "Red / Lt Blue",      colors: ["Red","Lt Blue"],     count: 1,  target: 2 },
+  { id: "red_ltpink",     label: "Red / Lt Pink",      colors: ["Red","Lt Pink"],     count: 1,  target: 1 },  // pink = perennial bestseller
+  { id: "red_ltgreen",    label: "Red / Lt Green",     colors: ["Red","Lt Green"],    count: 1,  target: 1 },  // Christmas!
+  { id: "red_orange",     label: "Red / Orange",       colors: ["Red","Orange"],      count: 1,  target: 1 },
+  { id: "red_yellow",     label: "Red / Yellow",       colors: ["Red","Yellow"],      count: 1,  target: 1 },
+  { id: "red_dkblue",     label: "Red / Dk Blue",      colors: ["Red","Dk Blue"],     count: 1,  target: 1 },  // patriotic
+  { id: "red_dkgreen",    label: "Red / Dk Green",     colors: ["Red","Dk Green"],    count: 1,  target: 1 },  // Christmas
+  { id: "orange_red",     label: "Orange / Red",       colors: ["Orange","Red"],      count: 1,  target: 1 },
+  { id: "red_dkpurple",   label: "Red / Dk Purple",    colors: ["Red","Dk Purple"],   count: 1,  target: 1 },
+  { id: "red_ltblue",     label: "Red / Lt Blue",      colors: ["Red","Lt Blue"],     count: 1,  target: 1 },
   // --- Turquoise combos (Fall 2026 Neptune Green trend) ---
-  { id: "dkpink_turquoise",    label: "Dk Pink / Turquoise",    colors: ["Dk Pink","Turquoise"],    count: 1, target: 4 },  // Festival Fuchsia + Neptune Green
-  { id: "turquoise_dkpurple",  label: "Turquoise / Dk Purple",  colors: ["Turquoise","Dk Purple"],  count: 1, target: 4 },  // both trending F26
-  { id: "dkpurple_turquoise",  label: "Dk Purple / Turquoise",  colors: ["Dk Purple","Turquoise"],  count: 1, target: 3 },
-  { id: "turquoise_dkpink",    label: "Turquoise / Dk Pink",    colors: ["Turquoise","Dk Pink"],    count: 1, target: 3 },
+  { id: "dkpink_turquoise",    label: "Dk Pink / Turquoise",    colors: ["Dk Pink","Turquoise"],    count: 1, target: 1 },  // Festival Fuchsia + Neptune Green
+  { id: "turquoise_dkpurple",  label: "Turquoise / Dk Purple",  colors: ["Turquoise","Dk Purple"],  count: 1, target: 2 },  // both trending F26
+  { id: "dkpurple_turquoise",  label: "Dk Purple / Turquoise",  colors: ["Dk Purple","Turquoise"],  count: 1, target: 2 },
+  { id: "turquoise_dkpink",    label: "Turquoise / Dk Pink",    colors: ["Turquoise","Dk Pink"],    count: 1, target: 1 },
   // --- Pink / purple (Foxglove trend + perennial bestseller) ---
-  { id: "ltpink_dkpurple",     label: "Lt Pink / Dk Purple",    colors: ["Lt Pink","Dk Purple"],    count: 1, target: 4 },  // Foxglove vibes
-  { id: "dkpurple_ltpink",     label: "Dk Purple / Lt Pink",    colors: ["Dk Purple","Lt Pink"],    count: 1, target: 3 },
-  { id: "dkpurple_yellow",     label: "Dk Purple / Yellow",     colors: ["Dk Purple","Yellow"],     count: 1, target: 3 },  // bold contrast
-  { id: "yellow_dkpurple",     label: "Yellow / Dk Purple",     colors: ["Yellow","Dk Purple"],     count: 1, target: 2 },
+  { id: "ltpink_dkpurple",     label: "Lt Pink / Dk Purple",    colors: ["Lt Pink","Dk Purple"],    count: 1, target: 1 },  // Foxglove vibes
+  { id: "dkpurple_ltpink",     label: "Dk Purple / Lt Pink",    colors: ["Dk Purple","Lt Pink"],    count: 1, target: 1 },
+  { id: "dkpurple_yellow",     label: "Dk Purple / Yellow",     colors: ["Dk Purple","Yellow"],     count: 1, target: 1 },  // bold contrast
+  { id: "yellow_dkpurple",     label: "Yellow / Dk Purple",     colors: ["Yellow","Dk Purple"],     count: 1, target: 1 },
   // --- Orange / yellow (Acacia yellow trend, bright attention-getters) ---
-  { id: "orange_yellow",       label: "Orange / Yellow",        colors: ["Orange","Yellow"],        count: 1, target: 3 },
-  { id: "yellow_orange",       label: "Yellow / Orange",        colors: ["Yellow","Orange"],        count: 1, target: 2 },
+  { id: "orange_yellow",       label: "Orange / Yellow",        colors: ["Orange","Yellow"],        count: 1, target: 1 },
+  { id: "yellow_orange",       label: "Yellow / Orange",        colors: ["Yellow","Orange"],        count: 1, target: 1 },
   // --- White combos (clean / Christmas / soft) ---
-  { id: "white_red",      label: "White / Red",        colors: ["White","Red"],       count: 1,  target: 3 },  // festive
-  { id: "white_dkgreen",  label: "White / Dk Green",   colors: ["White","Dk Green"],  count: 1,  target: 2 },  // Christmas
-  { id: "white_yellow",   label: "White / Yellow",     colors: ["White","Yellow"],    count: 1,  target: 2 },
-  { id: "white_ltblue",   label: "White / Lt Blue",    colors: ["White","Lt Blue"],   count: 1,  target: 2 },
-  { id: "white_dkpurple", label: "White / Dk Purple",  colors: ["White","Dk Purple"], count: 1,  target: 2 },
-  { id: "white_black",    label: "White / Black",      colors: ["White","Black"],     count: 1,  target: 2 },
-  { id: "dkblue_ltblue",  label: "Dk Blue / Lt Blue",  colors: ["Dk Blue","Lt Blue"], count: 1,  target: 2 },
+  { id: "white_red",      label: "White / Red",        colors: ["White","Red"],       count: 1,  target: 1 },  // festive
+  { id: "white_dkgreen",  label: "White / Dk Green",   colors: ["White","Dk Green"],  count: 1,  target: 1 },  // Christmas
+  { id: "white_yellow",   label: "White / Yellow",     colors: ["White","Yellow"],    count: 1,  target: 1 },
+  { id: "white_ltblue",   label: "White / Lt Blue",    colors: ["White","Lt Blue"],   count: 1,  target: 1 },
+  { id: "white_dkpurple", label: "White / Dk Purple",  colors: ["White","Dk Purple"], count: 1,  target: 1 },
+  { id: "white_black",    label: "White / Black",      colors: ["White","Black"],     count: 1,  target: 1 },
+  { id: "dkblue_ltblue",  label: "Dk Blue / Lt Blue",  colors: ["Dk Blue","Lt Blue"], count: 1,  target: 1 },
   { id: "white_orange",   label: "White / Orange",     colors: ["White","Orange"],    count: 1,  target: 1 },
   { id: "white_ltgreen",  label: "White / Lt Green",   colors: ["White","Lt Green"],  count: 1,  target: 1 },
 ];
@@ -93,7 +97,7 @@ const DEFAULT_GECKO_COLORS: ColorOption[] = [
 const DEFAULT_CRAYON_COLORS: ColorOption[] = [
   { id: "red",       label: "Red",       colors: ["Red"],       count: 3, target: 3 },
   { id: "orange",    label: "Orange",    colors: ["Orange"],    count: 3, target: 3 },
-  { id: "yellow",    label: "Yellow",    colors: ["Yellow"],    count: 1, target: 3 },
+  { id: "yellow",    label: "Yellow",    colors: ["Yellow"],    count: 1, target: 1 },
   { id: "lt_pink",   label: "Lt Pink",   colors: ["Lt Pink"],   count: 3, target: 3 },
   { id: "dk_pink",   label: "Dk Pink",   colors: ["Dk Pink"],   count: 3, target: 3 },
   { id: "lt_blue",   label: "Lt Blue",   colors: ["Lt Blue"],   count: 3, target: 3 },
@@ -101,7 +105,7 @@ const DEFAULT_CRAYON_COLORS: ColorOption[] = [
   { id: "lt_green",  label: "Lt Green",  colors: ["Lt Green"],  count: 2, target: 2 },
   { id: "dk_green",  label: "Dk Green",  colors: ["Dk Green"],  count: 3, target: 2 },
   { id: "lt_purple", label: "Lt Purple", colors: ["Lt Purple"], count: 3, target: 3 },
-  { id: "dk_purple", label: "Dk Purple", colors: ["Dk Purple"], count: 1, target: 2 },
+  { id: "dk_purple", label: "Dk Purple", colors: ["Dk Purple"], count: 1, target: 1 },
   { id: "black",     label: "Black",     colors: ["Black"],     count: 1, target: 2 },
   { id: "brown",     label: "Brown",     colors: ["Brown"],     count: 1, target: 2 },
   { id: "white",     label: "White",     colors: ["White"],     count: 1, target: 2 },
@@ -115,26 +119,26 @@ const DEFAULT_ICE_CREAM_COLORS: ColorOption[] = [
 ];
 
 const DEFAULT_PLATYPUS_COLORS: ColorOption[] = [
-  { id: "dkpurple_orange", label: "Dk Purple / Orange", colors: ["Dk Purple","Orange"], count: 1, target: 4 },
-  { id: "dkpurple_yellow", label: "Dk Purple / Yellow", colors: ["Dk Purple","Yellow"], count: 2, target: 7 },
-  { id: "ltblue_orange",   label: "Lt Blue / Orange",   colors: ["Lt Blue","Orange"],   count: 1, target: 4 },
+  { id: "dkpurple_orange", label: "Dk Purple / Orange", colors: ["Dk Purple","Orange"], count: 1, target: 1 },
+  { id: "dkpurple_yellow", label: "Dk Purple / Yellow", colors: ["Dk Purple","Yellow"], count: 2, target: 2 },
+  { id: "ltblue_orange",   label: "Lt Blue / Orange",   colors: ["Lt Blue","Orange"],   count: 1, target: 1 },
 ];
 
 const DEFAULT_FISH_COLORS: ColorOption[] = [
-  { id: "ltblue_dkgreen_dkpurple", label: "Lt Blue / Dk Green / Dk Purple", colors: ["Lt Blue","Dk Green","Dk Purple"],  count: 1, target: 4 },
-  { id: "red_ltpink_orange",       label: "Red / Lt Pink / Orange",         colors: ["Red","Lt Pink","Orange"],    count: 1, target: 4 },
-  { id: "red_ltpink_dkpink",       label: "Red / Lt Pink / Dk Pink",        colors: ["Red","Lt Pink","Dk Pink"],  count: 1, target: 4 },
-  { id: "dkgreen_dkpink_ltpurple", label: "Dk Green / Dk Pink / Lt Purple", colors: ["Dk Green","Dk Pink", "Lt Purple"], count: 1, target: 4 },
-  { id: "mdblue_yellow_turquoise", label: "Med Blue / Yellow / Turquoise", colors: ["Md Blue","Yellow","Turquoise"], count: 0, target: 4 },
+  { id: "ltblue_dkgreen_dkpurple", label: "Lt Blue / Dk Green / Dk Purple", colors: ["Lt Blue","Dk Green","Dk Purple"],  count: 1, target: 1 },
+  { id: "red_ltpink_orange",       label: "Red / Lt Pink / Orange",         colors: ["Red","Lt Pink","Orange"],    count: 1, target: 5 },
+  { id: "red_ltpink_dkpink",       label: "Red / Lt Pink / Dk Pink",        colors: ["Red","Lt Pink","Dk Pink"],  count: 1, target: 1 },
+  { id: "dkgreen_dkpink_ltpurple", label: "Dk Green / Dk Pink / Lt Purple", colors: ["Dk Green","Dk Pink", "Lt Purple"], count: 1, target: 1 },
+  { id: "mdblue_yellow_turquoise", label: "Med Blue / Yellow / Turquoise", colors: ["Md Blue","Yellow","Turquoise"], count: 0, target: 5 },
 ];
 
 const DEFAULT_ALLIGATOR_COLORS: ColorOption[] = [
-  { id: "dkgreen_ltgreen",  label: "Dk Green / Lt Green",  colors: ["Dk Green","Lt Green"], count: 1, target: 6 },
-  { id: "dkgreen_yellow",   label: "Dk Green / Yellow",    colors: ["Dk Green","Yellow"],   count: 2, target: 6 },
-  { id: "dkgreen_orange",   label: "Dk Green / Orange",    colors: ["Dk Green","Orange"],   count: 2, target: 3 },
+  { id: "dkgreen_ltgreen",  label: "Dk Green / Lt Green",  colors: ["Dk Green","Lt Green"], count: 1, target: 4 },
+  { id: "dkgreen_yellow",   label: "Dk Green / Yellow",    colors: ["Dk Green","Yellow"],   count: 2, target: 4 },
+  { id: "dkgreen_orange",   label: "Dk Green / Orange",    colors: ["Dk Green","Orange"],   count: 2, target: 2 },
   { id: "dkgreen_ltpink",   label: "Dk Green / Lt Pink",   colors: ["Dk Green","Lt Pink"],  count: 1, target: 1 },
   { id: "ltgreen_orange",   label: "Lt Green / Orange",    colors: ["Lt Green","Orange"],   count: 1, target: 1 },
-  { id: "ltgreen_yellow",   label: "Lt Green / Yellow",    colors: ["Lt Green","Yellow"],   count: 3, target: 5 },
+  { id: "ltgreen_yellow",   label: "Lt Green / Yellow",    colors: ["Lt Green","Yellow"],   count: 3, target: 4 },
 ];
 
 const DEFAULT_DRAGONFLY_COLORS: ColorOption[] = [
@@ -144,9 +148,9 @@ const DEFAULT_DRAGONFLY_COLORS: ColorOption[] = [
 
 const DEFAULT_FLOWER_COLORS: ColorOption[] = [
   { id: "rainbow",             label: "Rainbow",                         colors: ["Red","Orange","Yellow","Lt Green","Lt Blue","Dk Purple"], count: 1, target: 6 },
-  { id: "red_orange_yellow",   label: "Red / Orange / Yellow",           colors: ["Red","Orange","Yellow"],                                   count: 1, target: 5 },
-  { id: "ltpurple_pink_white", label: "Lt Purple / Lt Pink / White center", colors: ["Lt Purple","Lt Pink","White"],                                count: 0, target: 4 },
-  { id: "blind_box_other",     label: "Blind Box / Other",               colors: ["Lt Blue","Lt Pink","Yellow"],                                 count: 3, target: 0 },
+  { id: "red_orange_yellow",   label: "Red / Orange / Yellow",           colors: ["Red","Orange","Yellow"],                                   count: 1, target: 1 },
+  { id: "ltpurple_pink_white", label: "Lt Purple / Lt Pink / White center", colors: ["Lt Purple","Lt Pink","White"],                                count: 0, target: 1 },
+  { id: "blind_box_other",     label: "Blind Box / Other",               colors: ["Lt Blue","Lt Pink","Yellow"],                                 count: 3, target: 3 },
 ];
 
 const DEFAULT_CHRISTMAS_TREE_COLORS: ColorOption[] = [
@@ -278,7 +282,7 @@ const DEFAULT_NOV_CL: ChecklistItem[] = [
 
 const DEFAULT_DEC_CL: ChecklistItem[] = [
   { id: "d1",  text: "Confirm registration and pay fee",  done: false },
-  { id: "d2",  text: "Hit 300 keychain production goal",  done: false },
+  { id: "d2",  text: "Hit 227 keychain production goal",  done: true  },
   { id: "d3",  text: "Restock supplies if needed",        done: false },
   { id: "d4",  text: "Set up Venmo / Cash App QR code",   done: false },
   { id: "d5",  text: "Make price tags for all designs",   done: false },
@@ -461,14 +465,18 @@ type ColorBreakdownProps = {
   onBump: (colorId: string, delta: number) => void;
   accentColor?: string;
   schoolHighlight?: boolean;
+  soldOf?: (colorId: string) => number;
 };
 
-function ColorBreakdown({ colors, onBump, accentColor = T.blue, schoolHighlight }: ColorBreakdownProps) {
+function ColorBreakdown({ colors, onBump, accentColor = T.blue, schoolHighlight, soldOf = () => 0 }: ColorBreakdownProps) {
+  // Progress toward a target counts everything made, including what's sold.
+  const madeOf = (id: string) => { const c = colors.find(x => x.id === id); return c ? c.count + soldOf(id) : 0; };
   return (
     <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 4 }}>
       {colors.map(c => {
-        const atTarget   = (c.target ?? 0) > 0 && c.count >= (c.target as number);
-        const close      = (c.target ?? 0) > 0 && c.count >= (c.target as number) * 0.6;
+        const produced   = c.count + soldOf(c.id);
+        const atTarget   = (c.target ?? 0) > 0 && produced >= (c.target as number);
+        const close      = (c.target ?? 0) > 0 && produced >= (c.target as number) * 0.6;
         const countColor = atTarget ? T.green : close ? T.amber : T.sub;
         const rowBg      = c.school ? "rgba(77,124,254,0.12)" : c.hs ? "rgba(248,113,113,0.1)" : "rgba(255,255,255,0.03)";
         const labelColor = c.school ? "#9db8ff" : c.hs ? "#fca5a5" : "rgba(255,255,255,0.85)";
@@ -486,7 +494,7 @@ function ColorBreakdown({ colors, onBump, accentColor = T.blue, schoolHighlight 
             </span>
             {!!c.target && c.target > 0 && (
               <span style={{ fontSize: 10, color: countColor, fontWeight: 600, minWidth: 32, textAlign: "right" }}>
-                {c.count}/{c.target}
+                {produced}/{c.target}
               </span>
             )}
             <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
@@ -500,10 +508,10 @@ function ColorBreakdown({ colors, onBump, accentColor = T.blue, schoolHighlight 
       {schoolHighlight && (
         <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 4 }}>
           <div style={{ padding: "8px 10px", borderRadius: 10, background: "rgba(77,124,254,0.15)", fontSize: 11, color: "#9db8ff", fontWeight: 600 }}>
-            Elementary colors (Dk Blue/Yellow): {colors.find(c => c.id === "dkblue_yellow")?.count || 0} / {colors.find(c => c.id === "dkblue_yellow")?.target || 0}
+            Elementary colors (Dk Blue/Yellow): {madeOf("dkblue_yellow")} / {colors.find(c => c.id === "dkblue_yellow")?.target || 0}
           </div>
           <div style={{ padding: "8px 10px", borderRadius: 10, background: "rgba(248,113,113,0.12)", fontSize: 11, color: "#fca5a5", fontWeight: 600 }}>
-            HS fair colors (Red/White): {colors.find(c => c.id === "red_white")?.count || 0} / {colors.find(c => c.id === "red_white")?.target || 0}
+            HS fair colors (Red/White): {madeOf("red_white")} / {colors.find(c => c.id === "red_white")?.target || 0}
           </div>
         </div>
       )}
@@ -569,7 +577,7 @@ const NAMED_BUNDLES: Bundle[] = [
 
 const FAIR_INFO: Record<Fair, { name: string; when: string; color: string }> = {
   nov: { name: "Nov fair", when: "Sat, Nov 21 · High School · 10am – 2pm", color: T.orange },
-  dec: { name: "Dec fair", when: "Dec 12 or 18 (TBD) · Elementary · 5:00 – 7:30pm", color: T.violet },
+  dec: { name: "Dec fair", when: "Sat, Dec 12 · Elementary · 5:00 – 7:30pm", color: T.violet },
 };
 
 function OnlyPill({ fair }: { fair: Fair }) {
@@ -687,7 +695,8 @@ const PAY_METHODS: { id: PayMethod; label: string; icon: string; color: string }
 // Line keys say which stock to change: "k:<design>" (no colorways),
 // "c:<design or an EXTRAS key>:<colorway>", or "packets".
 type SaleLine = { key: string; name: string; qty: number; price: number };
-type Sale = { id: string; at: string; method: PayMethod; lines: SaleLine[]; total: number };
+// `total` is everything the customer paid; `tip` is the part of it above the item price.
+type Sale = { id: string; at: string; method: PayMethod; lines: SaleLine[]; total: number; tip?: number };
 
 type SellItem = { key: string; name: string; label: string; colors: string[]; price: number; stock: number; only?: Fair; deal?: Deal };
 type SellGroup = { id: string; title: string; note?: string; items: SellItem[] };
@@ -725,7 +734,7 @@ function priceWithDeals(lines: { item: SellItem; qty: number }[]) {
 type SellTabProps = {
   groups: SellGroup[];
   sales: Sale[];
-  onSell: (lines: SaleLine[], method: PayMethod, total: number) => void;
+  onSell: (lines: SaleLine[], method: PayMethod, total: number, tip: number) => void;
   onUndo: (id: string) => void;
 };
 
@@ -755,7 +764,10 @@ function SellTab({ groups, sales, onSell, onUndo }: SellTabProps) {
   }
   function checkout(method: PayMethod) {
     if (cartLines.length === 0) return;
-    onSell(cartLines.map(l => ({ key: l.item.key, name: l.item.name, qty: l.qty, price: l.item.price })), method, Math.round(total * 100) / 100);
+    const paid = Math.round(total * 100) / 100;
+    // Paying more than the items cost is a tip (TBD-priced items can't tell, so no tip then).
+    const tip  = hasTbd ? 0 : Math.max(0, Math.round((paid - cartTotal) * 100) / 100);
+    onSell(cartLines.map(l => ({ key: l.item.key, name: l.item.name, qty: l.qty, price: l.item.price })), method, paid, tip);
     setCart({}); setTotalStr(null); setQuery("");
   }
 
@@ -764,6 +776,7 @@ function SellTab({ groups, sales, onSell, onUndo }: SellTabProps) {
   const sumBy      = (list: Sale[], m?: PayMethod) => list.filter(s => !m || s.method === m).reduce((t, s) => t + s.total, 0);
   const feesBy     = (list: Sale[], m?: PayMethod) => list.filter(s => !m || s.method === m).reduce((t, s) => t + feeOf(s), 0);
   const feesToday  = feesBy(todays);
+  const tipsBy     = (list: Sale[]) => list.reduce((t, s) => t + (s.tip || 0), 0);
   const itemsSold  = (list: Sale[]) => list.reduce((t, s) => t + s.lines.reduce((u, l) => u + l.qty, 0), 0);
   const logList    = [...(showAllSales ? sales : todays)].reverse();
 
@@ -822,9 +835,12 @@ function SellTab({ groups, sales, onSell, onUndo }: SellTabProps) {
             </div>
           ))}
         </div>
-        {feesToday > 0 && (
+        {(feesToday > 0 || tipsBy(todays) > 0) && (
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginTop: 10, color: T.sub }}>
-            <span>Fees −{money(feesToday)}</span>
+            <span>
+              {tipsBy(todays) > 0 && <>Tips <b style={{ color: T.amber }}>{money(tipsBy(todays))}</b>{feesToday > 0 && " · "}</>}
+              {feesToday > 0 && <>Fees −{money(feesToday)}</>}
+            </span>
             <span>You keep <b style={{ color: T.green }}>{money(sumBy(todays) - feesToday)}</b></span>
           </div>
         )}
@@ -890,6 +906,7 @@ function SellTab({ groups, sales, onSell, onUndo }: SellTabProps) {
               </div>
               <div style={{ textAlign: "right" }}>
                 <div style={{ fontSize: 14, fontWeight: 700 }}>{money(s.total)}</div>
+                {!!s.tip && <div style={{ fontSize: 10, color: T.amber }}>incl. {money(s.tip)} tip</div>}
                 {feeOf(s) > 0 && <div style={{ fontSize: 10, color: T.muted }}>−{money(feeOf(s))} fee</div>}
               </div>
               <button className="cfd-btn cfd-btn-ghost" style={{ padding: "4px 8px", borderRadius: 8, fontSize: 11 }}
@@ -907,6 +924,7 @@ function SellTab({ groups, sales, onSell, onUndo }: SellTabProps) {
               <div style={{ fontSize: 13, fontWeight: 600 }}>{cartCount} item{cartCount === 1 ? "" : "s"}</div>
               <div style={{ fontSize: 11, color: hasTbd ? T.amber : T.muted }}>
                 {hasTbd ? "Includes TBD-priced items: type the total"
+                  : total > cartTotal ? `Includes ${money(Math.round((total - cartTotal) * 100) / 100)} tip`
                   : fullPrice > cartTotal ? `Deal applied · saves ${money(fullPrice - cartTotal)}`
                   : "Edit total for bundle deals"}
               </div>
@@ -1057,8 +1075,8 @@ export default function Dashboard() {
     setMade(m); setColorData(cd); setPacketsMade(pm);
     return { made: m, colorData: cd, packetsMade: pm };
   }
-  function recordSale(lines: SaleLine[], method: PayMethod, total: number) {
-    const sale: Sale = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, at: new Date().toISOString(), method, lines, total };
+  function recordSale(lines: SaleLine[], method: PayMethod, total: number, tip: number) {
+    const sale: Sale = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, at: new Date().toISOString(), method, lines, total, ...(tip > 0 && { tip }) };
     const s = [...sales, sale];
     setSales(s); persist({ ...applyLines(lines, -1), sales: s });
   }
@@ -1085,21 +1103,35 @@ export default function Dashboard() {
     return [...keychains, ...extras, packetGroup];
   }
 
-  const totalMade = Object.values(made).reduce((a, b) => a + b, 0);
-  const beadsUsed = DESIGNS.reduce((s, d) => s + (made[d.id] || 0) * d.beads, 0);
+  // `made` is what's in stock now; selling lowers it. Production (goals,
+  // supplies used, material cost) counts stock + sold.
+  const soldBy: Record<string, number> = {};   // keys: design id, and "design:colorway"
+  for (const sale of sales) for (const l of sale.lines) {
+    const [kind, a, b] = l.key.split(":");
+    if (kind !== "k" && kind !== "c") continue;
+    soldBy[a] = (soldBy[a] || 0) + l.qty;
+    if (kind === "c") soldBy[`${a}:${b}`] = (soldBy[`${a}:${b}`] || 0) + l.qty;
+  }
+  const producedOf = (id: string) => (made[id] || 0) + (soldBy[id] || 0);
+  const inStock   = Object.values(made).reduce((a, b) => a + b, 0);
+  const totalMade = DESIGNS.reduce((s, d) => s + producedOf(d.id), 0);
+  const keychainsSold = totalMade - inStock;
+  const bonus     = Math.max(0, totalMade - PRODUCTION_GOAL);
+  const toGo      = Math.max(0, PRODUCTION_GOAL - totalMade);
+  const beadsUsed = DESIGNS.reduce((s, d) => s + producedOf(d.id) * d.beads, 0);
   const cordUsed  = totalMade * 72;
   const beadsLeft = TOTAL_BEADS - beadsUsed;
   const cordLeft  = TOTAL_CORD_IN - cordUsed;
   const hwLeft    = TOTAL_HW - totalMade;
-  const revenue   = DESIGNS.reduce((s, d) => s + (made[d.id] || 0) * d.fairPrice, 0);
-  const matCost   = DESIGNS.reduce((s, d) => s + (made[d.id] || 0) * d.cost, 0);
+  const revenue   = DESIGNS.reduce((s, d) => s + (made[d.id] || 0) * d.fairPrice, 0);   // stock left
+  const goalRevenue = DESIGNS.reduce((s, d) => s + d.target * d.fairPrice, 0);
+  const matCost   = DESIGNS.reduce((s, d) => s + producedOf(d.id) * d.cost, 0);
   const profit        = revenue - matCost;
   const packetRevenue = packetsMade * PACKET_PRICE;
   const today     = new Date();
   const daysNov   = Math.max(0, Math.ceil((new Date("2026-11-21").getTime() - today.getTime()) / 86400000));
-  // Dec date is TBD (Dec 12 or 18); count down to the earlier one.
   const daysDec   = Math.max(0, Math.ceil((new Date("2026-12-12").getTime() - today.getTime()) / 86400000));
-  const TABLE_FEES = 60 + 25; // Nov $60 + Dec ~$25 est.
+  const TABLE_FEES = 60 + 0; // Nov $60 + Dec free
 
   // Packing list for a fair: everything made, minus items reserved for the other fair.
   function packList(fair: Fair) {
@@ -1141,9 +1173,9 @@ export default function Dashboard() {
     {
       title: "December Elementary Fair", sub: "Holiday craft fair · Kids & families",
       strip: "linear-gradient(90deg,#7b5ee0,#9364f7)", color: T.violet,
-      facts: [["Date","Dec 12 or 18 (TBD)"],["Hours","5:00 – 7:30pm"],["Table","TBD"],["Fee","~$25 est."]],
-      breakEven: [["Table fee (est.)","~$25"],["Keychains to break even","~9 sold"],["Projected revenue (150 sold)","~$400"],["Projected profit (after fee)","~$330"]],
-      goalLabel: "Production goal: 300 total", value: totalMade, goal: 300,
+      facts: [["Date","Dec 12, 2026"],["Hours","5:00 – 7:30pm"],["Table","Free"],["Fee","$0.00"]],
+      breakEven: [["Table fee","$0.00"],["Keychains to break even","0 (no fee)"],["Actual revenue","$61 · 8 sales · 15 items"],["Profit after fee","$61"]],
+      goalLabel: `Production goal: ${PRODUCTION_GOAL} total (final)`, value: totalMade, goal: PRODUCTION_GOAL,
     },
   ];
 
@@ -1172,13 +1204,13 @@ export default function Dashboard() {
               </div>
               <div style={{ textAlign: "right", flexShrink: 0 }}>
                 <div style={{ fontSize: 36, fontWeight: 700, lineHeight: 1, letterSpacing: "-1px", textShadow: "0 0 18px rgba(77,124,254,0.55)" }}>{totalMade}</div>
-                <div style={{ fontSize: 11, color: T.muted, marginTop: 3 }}>of 300 keychains</div>
+                <div style={{ fontSize: 11, color: T.muted, marginTop: 3 }}>of {PRODUCTION_GOAL} keychains</div>
               </div>
             </div>
-            <Bar value={totalMade} max={300} h={8} />
+            <Bar value={totalMade} max={PRODUCTION_GOAL} h={8} />
             <div style={{ display: "flex", justifyContent: "space-between", marginTop: 7, fontSize: 11, color: T.sub }}>
-              <span>{Math.round((totalMade / 300) * 100)}% to goal</span>
-              <span>{300 - totalMade} remaining</span>
+              <span>{toGo > 0 ? `${Math.round((totalMade / PRODUCTION_GOAL) * 100)}% to goal` : "✓ Goal met"}</span>
+              <span>{toGo > 0 ? `${toGo} remaining` : bonus > 0 ? `+${bonus} bonus` : `${inStock} in stock · ${keychainsSold} sold`}</span>
             </div>
           </div>
         </div>
@@ -1204,23 +1236,17 @@ export default function Dashboard() {
               <Chip label="Revenue (if sold)" value={`$${revenue.toFixed(0)}`} sub="at craft fair prices" accent={T.green} />
               <Chip label="Profit potential"  value={`$${profit.toFixed(0)}`}  sub="after material costs"  accent={T.blue} />
               <Chip label="Days to Nov fair"  value={daysNov}                  sub="Nov 21 · High School"   accent={T.orange} />
-              <Chip label="Days to Dec fair"  value={`~${daysDec}`}           sub="Dec 12 or 18 · Elementary" accent={T.violet} />
+              <Chip label="Days to Dec fair"  value={daysDec}                  sub="Dec 12 · Elementary"     accent={T.violet} />
             </div>
             <div className="cfd-card cfd-rise" style={{ ...rise(2), padding: 18 }}>
-              <CardTitle>Production Goals</CardTitle>
+              <CardTitle sub="Production is done for the year; anything new is bonus">Production Goal</CardTitle>
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 6 }}>
-                  <span style={{ fontWeight: 500 }}>November goal</span>
-                  <span style={{ color: T.sub }}>{Math.min(totalMade, 150)} / 150</span>
+                  <span style={{ fontWeight: 500 }}>Keychains made</span>
+                  <span style={{ color: T.sub }}>{totalMade} / {PRODUCTION_GOAL}{bonus > 0 && <b style={{ color: T.green, marginLeft: 6 }}>+{bonus} bonus</b>}</span>
                 </div>
-                <Bar value={Math.min(totalMade, 150)} max={150} color={T.orange} h={8} />
-              </div>
-              <div style={{ marginTop: 14 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 6 }}>
-                  <span style={{ fontWeight: 500 }}>December goal</span>
-                  <span style={{ color: T.sub }}>{totalMade} / 300</span>
-                </div>
-                <Bar value={totalMade} max={300} color={T.violet} h={8} />
+                <Bar value={totalMade} max={PRODUCTION_GOAL} color={T.green} h={8} />
+                <div style={{ fontSize: 11, color: T.muted, marginTop: 6 }}>{inStock} in stock · {keychainsSold} sold</div>
               </div>
             </div>
             <div className="cfd-card cfd-rise" style={{ ...rise(3), padding: 18 }}>
@@ -1277,7 +1303,7 @@ export default function Dashboard() {
               </div>
               <StatRow label="Material cost (made so far)"  value={`-$${matCost.toFixed(2)}`} />
               <StatRow label="Packet supplies"              value={`-$${PACKET_SUPPLY_SPEND.toFixed(2)}`} />
-              <StatRow label="Table fees (Nov + Dec est.)"  value={`-$${TABLE_FEES.toFixed(2)}`} />
+              <StatRow label="Table fees (Nov $60 + Dec free)"  value={`-$${TABLE_FEES.toFixed(2)}`} />
               <StatRow label="Keychain revenue if all sold" value={`$${revenue.toFixed(2)}`} />
               <StatRow label="Packet revenue assembled"     value={`$${packetRevenue.toFixed(2)}`} />
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 12, marginTop: 2 }}>
@@ -1309,15 +1335,15 @@ export default function Dashboard() {
             {invView === "all" && (<>
               <div className="cfd-rise" style={{ ...rise(1), fontSize: 12, color: T.muted, padding: "0 2px 2px" }}>Tap +/− or type to update. Designs with a color breakdown can be expanded.</div>
               {DESIGNS.map((d, i) => {
-                const m         = made[d.id] || 0;
+                const m         = made[d.id] || 0;          // in stock (editable)
+                const dMade     = producedOf(d.id);         // stock + sold, for the goal
+                const dSold     = soldBy[d.id] || 0;
                 const hasColors = COLOR_DESIGNS.includes(d.id);
                 const isOpen    = openColors[d.id];
                 const safeColors = hasColors ? (colorData[d.id] || []) : [];
                 const colorTotal = safeColors.reduce((s, c) => s + c.count, 0);
-                // Designs with a color breakdown derive their target from it so the two can't drift.
-                const colorTarget = safeColors.reduce((s, c) => s + (c.target ?? 0), 0);
-                const target    = colorTarget > 0 ? colorTarget : d.target;
-                const pct       = target > 0 ? Math.min(100, Math.round((m / target) * 100)) : 0;
+                const target    = d.target;
+                const pct       = target > 0 ? Math.min(100, Math.round((dMade / target) * 100)) : 0;
                 const barColor  = pct >= 100 ? T.green : pct >= 60 ? T.amber : T.red;
                 const dProfit   = (d.fairPrice - d.cost).toFixed(2);
 
@@ -1338,10 +1364,10 @@ export default function Dashboard() {
                       </div>
                     </div>
                     <div style={{ display:"flex",justifyContent:"space-between",fontSize:11,color:T.muted,marginBottom:5 }}>
-                      <span>Target: {target}</span>
-                      <span style={{ color:barColor,fontWeight:600 }}>{pct}%</span>
+                      <span>Made {dMade} of {target}{dSold > 0 && ` · ${dSold} sold`}</span>
+                      <span style={{ color:barColor,fontWeight:600 }}>{dMade > target ? `+${dMade - target} bonus` : `${pct}%`}</span>
                     </div>
-                    <Bar value={m} max={target} color={barColor} h={6} />
+                    <Bar value={dMade} max={target} color={barColor} h={6} />
 
                     {/* COLOR BREAKDOWN TOGGLE */}
                     {hasColors && (
@@ -1357,6 +1383,7 @@ export default function Dashboard() {
                           <ColorBreakdown
                             colors={safeColors}
                             onBump={(colorId, delta) => bumpColor(d.id, colorId, delta)}
+                            soldOf={colorId => soldBy[`${d.id}:${colorId}`] || 0}
                             accentColor={COLOR_ACCENTS[d.id] || T.blue}
                             schoolHighlight={d.id === "gecko"}
                           />
@@ -1403,11 +1430,13 @@ export default function Dashboard() {
                 <div style={{ display:"flex",justifyContent:"space-between",alignItems:"center" }}>
                   <div>
                     <div style={{ fontSize:15,fontWeight:600 }}>Total Made</div>
-                    <div style={{ fontSize:12,color:T.sub,marginTop:3 }}>{300-totalMade} more to reach goal</div>
+                    <div style={{ fontSize:12,color:T.sub,marginTop:3 }}>
+                      {toGo > 0 ? `${toGo} more to reach goal` : bonus > 0 ? `Goal met · +${bonus} bonus` : "Goal met"} · {inStock} in stock
+                    </div>
                   </div>
                   <div style={{ textAlign:"right" }}>
                     <div style={{ fontSize:36,fontWeight:700,lineHeight:1,letterSpacing:"-1px",textShadow:"0 0 18px rgba(77,124,254,0.55)" }}>{totalMade}</div>
-                    <div style={{ fontSize:11,color:T.muted }}>of 300</div>
+                    <div style={{ fontSize:11,color:T.muted }}>of {PRODUCTION_GOAL}</div>
                   </div>
                 </div>
               </div>
@@ -1491,24 +1520,24 @@ export default function Dashboard() {
                   </div>
                   <div style={{ fontSize:12,fontWeight:500,marginBottom:6 }}>{f.goalLabel}</div>
                   <Bar value={f.value} max={f.goal} color={f.color} h={8} />
-                  <div style={{ fontSize:11,color:T.muted,marginTop:5 }}>{f.value} / {f.goal} made</div>
+                  <div style={{ fontSize:11,color:T.muted,marginTop:5 }}>{f.value} / {f.goal} made{f.value > f.goal ? ` · +${f.value - f.goal} bonus` : ""}</div>
                 </div>
               </div>
             ))}
 
             {/* Combined sell-out projections */}
             <div className="cfd-card cfd-rise" style={{ ...rise(3), padding: 18 }}>
-              <CardTitle sub="Assumes all 300 keychains + 50 packets sold">Combined Projections (sell-out)</CardTitle>
+              <CardTitle sub={`Assumes all ${PRODUCTION_GOAL} keychains + 50 packets sold`}>Combined Projections (sell-out)</CardTitle>
               {[
-                ["Table fees (Nov + Dec est.)",     `-$${TABLE_FEES.toFixed(2)}`],
+                ["Table fees (Nov $60 + Dec free)",     `-$${TABLE_FEES.toFixed(2)}`],
                 ["Keychain supplies",               `-$${SUPPLY_SPEND.toFixed(2)}`],
                 ["Packet supplies",                 `-$${PACKET_SUPPLY_SPEND.toFixed(2)}`],
-                ["Keychain revenue (all 300 sold)", "~$1,050"],
+                [`Keychain revenue (all ${PRODUCTION_GOAL} sold)`, `~$${goalRevenue.toLocaleString()}`],
                 ["Packet revenue (all 50 sold)",    `$${(PACKET_MAX * PACKET_PRICE).toFixed(2)}`],
               ].map(([k, v]) => <StatRow key={k} label={k} value={v} />)}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 12, marginTop: 2 }}>
                 <span style={{ fontSize: 13, fontWeight: 600 }}>Estimated net profit</span>
-                <span style={{ fontSize: 20, fontWeight: 700, color: T.green }}>~${Math.round(1050 + PACKET_MAX * PACKET_PRICE - SUPPLY_SPEND - PACKET_SUPPLY_SPEND - TABLE_FEES).toLocaleString()}</span>
+                <span style={{ fontSize: 20, fontWeight: 700, color: T.green }}>~${Math.round(goalRevenue + PACKET_MAX * PACKET_PRICE - SUPPLY_SPEND - PACKET_SUPPLY_SPEND - TABLE_FEES).toLocaleString()}</span>
               </div>
             </div>
           </div>
